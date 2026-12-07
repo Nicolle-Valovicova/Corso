@@ -4,12 +4,15 @@ namespace App\Form;
 
 use App\Entity\Shift;
 use App\Entity\User;
-use Doctrine\DBAL\Types\TextType;
+use App\Repository\ShiftRepository;
+use Doctrine\ORM\QueryBuilder;
+
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -47,7 +50,7 @@ class SignupType extends AbstractType
             ])
             ->add('phoneNumber', TextType::class, [
                 'label' => 'Telefoon nummer',
-                'pattern' => '^((\+31)?\(0\))?[0-9]+$',
+                // 'patern' => '^((\+31)?\(0\))?[0-9]+$',
                 'required' => true,
                 'constraints' => [
                     new Assert\NotBlank(message: 'Het veld mag niet leeg zijn.'),
@@ -96,8 +99,14 @@ class SignupType extends AbstractType
             ])
             ->add('shift', EntityType::class, [
                 'class' => Shift::class,
-                'choice_label' => 'title',
+                'choice_label' => function (Shift $shift): string {
+                    return $shift->getName();
+                },
                 'multiple' => true,
+                'query_builder' => function (ShiftRepository $er): QueryBuilder {
+                    return $er->createQueryBuilder('u')
+                        ->orderBy('u.title', 'ASC');
+                },
             ])
         ;
     }
