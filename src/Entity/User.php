@@ -35,17 +35,18 @@ class User
     #[ORM\Column(type: Types::DATE_IMMUTABLE)]
     private ?\DateTimeImmutable $birthDate = null;
 
-    #[ORM\Column(type: Types::SIMPLE_ARRAY)]
-    private array $shirtSize = [];
-
-    #[ORM\Column(type: Types::SIMPLE_ARRAY)]
-    private array $experience = [];
-
+     
     /**
      * @var Collection<int, Shift>
      */
     #[ORM\ManyToMany(targetEntity: Shift::class, inversedBy: 'users')]
     private Collection $shift;
+
+    #[ORM\Column(length: 255)]
+    private ?string $shirtSize = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $experience = null;
 
     public function __construct()
     {
@@ -117,30 +118,6 @@ class User
         return $this;
     }
 
-    public function getShirtSize(): array
-    {
-        return $this->shirtSize;
-    }
-
-    public function setShirtSize(array $shirtSize): static
-    {
-        $this->shirtSize = $shirtSize;
-
-        return $this;
-    }
-
-    public function getExperience(): array
-    {
-        return $this->experience;
-    }
-
-    public function setExperience(array $experience): static
-    {
-        $this->experience = $experience;
-
-        return $this;
-    }
-
     /**
      * @return Collection<int, Shift>
      */
@@ -161,6 +138,30 @@ class User
     public function removeShift(Shift $shift): static
     {
         $this->shift->removeElement($shift);
+
+        return $this;
+    }
+
+    public function getShirtSize(): ?string
+    {
+        return $this->shirtSize;
+    }
+
+    public function setShirtSize(string $shirtSize): static
+    {
+        $this->shirtSize = $shirtSize;
+
+        return $this;
+    }
+
+    public function getExperience(): ?string
+    {
+        return $this->experience;
+    }
+
+    public function setExperience(string $experience): static
+    {
+        $this->experience = $experience;
 
         return $this;
     }

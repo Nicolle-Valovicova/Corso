@@ -99,14 +99,16 @@ class SignupType extends AbstractType
             ])
             ->add('shift', EntityType::class, [
                 'class' => Shift::class,
-                'choice_label' => function (Shift $shift): string {
-                    return $shift->getName();
-                },
+                'choice_label' => 'title',
                 'multiple' => true,
+                'expanded' => true,
                 'query_builder' => function (ShiftRepository $er): QueryBuilder {
                     return $er->createQueryBuilder('u')
                         ->orderBy('u.title', 'ASC');
                 },
+                'constraints' => [
+                    new Assert\Choice(min: 1, max: 1, maxMessage: 'U mag maximaal 3 keuzes maken.'),
+                ]
             ])
         ;
     }
