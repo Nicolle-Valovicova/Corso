@@ -32,10 +32,7 @@ class User
     #[ORM\Column(length: 20)]
     private ?string $phoneNumber = null;
 
-    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
-    private ?\DateTimeImmutable $birthDate = null;
-
-     
+   
     /**
      * @var Collection<int, Shift>
      */
@@ -47,6 +44,12 @@ class User
 
     #[ORM\Column(length: 255)]
     private ?string $experience = null;
+
+    #[ORM\Column(type: Types::DATE_IMMUTABLE)]
+    private ?\DateTimeImmutable $birthDate = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $parentEmail = null;
 
     public function __construct()
     {
@@ -106,17 +109,6 @@ class User
         return $this;
     }
 
-    public function getBirthDate(): ?\DateTimeImmutable
-    {
-        return $this->birthDate;
-    }
-
-    public function setBirthDate(\DateTimeImmutable $birthDate): static
-    {
-        $this->birthDate = $birthDate;
-
-        return $this;
-    }
 
     /**
      * @return Collection<int, Shift>
@@ -162,6 +154,30 @@ class User
     public function setExperience(string $experience): static
     {
         $this->experience = $experience;
+
+        return $this;
+    }
+
+    public function getBirthDate(): ?\DateTimeImmutable
+    {
+        return $this->birthDate;
+    }
+
+    public function setBirthDate(\DateTimeImmutable $birthDate): static
+    {
+        $this->birthDate = $birthDate;
+
+        return $this;
+    }
+
+    public function getParentEmail(): ?string
+    {
+        return $this->parentEmail;
+    }
+
+    public function setParentEmail(?string $parentEmail): static
+    {
+        $this->parentEmail = $parentEmail;
 
         return $this;
     }

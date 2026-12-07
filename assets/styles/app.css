@@ -4,3 +4,11 @@ body {
 .header_font {
     font-family: "Protest Guerrilla", sans-serif;
 }
+.inline-form {
+    display: flex;
+}
+@media screen and (min-width: 480px) and (max-width: 768px) {
+    body {
+        background-color: lightgreen;
+    }
+}

@@ -12,6 +12,7 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -67,6 +68,13 @@ class SignupType extends AbstractType
                     new Assert\LessThan(value: 'today', message: 'Uw verjaardag mag niet in de toekomst zijn.'),
                 ]
             ])
+            ->add('parentEmail', EmailType::class, [
+                'label' => 'Email ouder/verzorger',
+                'required' => false,
+                'constraints' => [
+                    new Assert\Email(message: 'Vul een geldig email adress in.'),
+                ]
+            ])
             ->add('shirtSize', ChoiceType::class, [
                 'label' => 'T-shirtmaat',
                 'required' => true,
@@ -110,6 +118,7 @@ class SignupType extends AbstractType
                     new Assert\Choice(min: 1, max: 1, maxMessage: 'U mag maximaal 3 keuzes maken.'),
                 ]
             ])
+            ->add('Inschrijven', SubmitType::class)
         ;
     }
 
