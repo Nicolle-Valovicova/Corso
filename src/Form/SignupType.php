@@ -60,6 +60,7 @@ class SignupType extends AbstractType
             ])
             ->add('birthDate', DateType::class, [
                 'label' => 'Geboortedatum',
+                'input' => 'datetime_immutable',
                 'widget' => 'single_text',
                 'format' => 'yyyy-MM-dd',
                 'required' => true,
@@ -88,9 +89,7 @@ class SignupType extends AbstractType
                     'XL' => 'xl',
                     'XXL' => 'xxl',
                 ],
-                'constraints' => [
-                    new Assert\Choice(max: 1, message: 'U mag maximaal 1 keuze maken.'),
-                ]
+                
             ])
             ->add('experience', ChoiceType::class, [
                 'label' => 'Ervaring',
@@ -101,9 +100,7 @@ class SignupType extends AbstractType
                     'Eerste keer' => 'firstTime',
                     'Ik heb eerder geholpen' => 'secondTime',
                 ],
-                'constraints' => [
-                    new Assert\Choice(max: 1, message: 'U mag maximaal 1 keuze maken.'),
-                ]
+                
             ])
             ->add('shift', EntityType::class, [
                 'class' => Shift::class,
@@ -115,10 +112,14 @@ class SignupType extends AbstractType
                         ->orderBy('u.title', 'ASC');
                 },
                 'constraints' => [
-                    new Assert\Choice(min: 1, max: 1, maxMessage: 'U mag maximaal 3 keuzes maken.'),
+                    new Assert\Count(min:1, max:3 , minMessage:'Kies minimaal 1 diensten.', maxMessage: 'Kies maximaal 3 diensten.'),
                 ]
             ])
-            ->add('Inschrijven', SubmitType::class)
+            ->add('Inschrijven', SubmitType::class, [
+                'attr' =>[
+                    'class'=> 'submit-btn'
+                ]
+            ])
         ;
     }
 

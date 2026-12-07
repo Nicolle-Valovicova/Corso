@@ -35,14 +35,14 @@
         {% endif %}
     </head>
     <body>
-        <div class="d-flex flex-column flex-md-row align-items-center p-3 mb-4 border-bottom">
+        <div class="d-flex flex-column flex-md-row align-items-center p-3 mb-4 border-bottom bordeaux">
             <a href="{{ path('app_signup') }}" class="d-flex align-items-center link-body-emphasis text-decoration-none">
                 <img src="{{ asset('/img/icon-request-svgrepo-com.svg') }}" height="50px" alt="Corso logo">
-                <span class="fs-2 mr-2 header_font">Corso</span>
+                <span class="fs-2 mr-2 header_font pink-text">Corso</span>
             </a>
             <nav class="d-inline-flex mt-2 mt-md-0 ms-md-auto">
-                <a class="me-3 py-2 link-body-emphasis text-decoration-none" href="#">Diensten</a>
-                <a class="me-3 py-2 link-body-emphasis text-decoration-none" href="{{ path('app_signup') }}">Inschrijven</a>
+                <a class="me-3 py-2  text-decoration-none white-text" href="#">Diensten</a>
+                <a class="me-3 py-2  text-decoration-none white-text" href="{{ path('app_signup') }}">Inschrijven</a>
             </nav>
         </div>
         {% block body %}{% endblock %}

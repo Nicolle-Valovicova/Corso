@@ -1,14 +1,34 @@
+:root {
+    --bordeaux: #7a1e3a;
+    --flowerpink: #e85d8a;
+    --leafgreen: #3e8e5a;
+    --orange: #f29e38;
+    --ink: #2b2b2b;
+    --background: #fff8f3;
+}
 body {
-    background-color: skyblue;
+    background-color: var(--background);
 }
 .header_font {
     font-family: "Protest Guerrilla", sans-serif;
 }
-.inline-form {
-    display: flex;
+.bordeaux{
+    background-color: var(--bordeaux);
 }
-@media screen and (min-width: 480px) and (max-width: 768px) {
-    body {
-        background-color: lightgreen;
-    }
+.pink-text{
+    color: var(--flowerpink);
+}
+.white-text{
+    color: var(--background);
+}
+.signup-form {
+    background-color: white;
+    padding: 20px;
+    border-radius: 25px;
+    box-shadow: 1px 1px 10px #9696966a;
+}
+.submit-btn{
+    background-color: var(--bordeaux);
+    color: var(--background);
+    width: 100%;
 }
