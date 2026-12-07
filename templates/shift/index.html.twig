@@ -8,7 +8,7 @@
             <h1 class="header_font">Onze diensten</h1>
             <p>Uit deze diensten zijn momenteel beschikbaar. Klip op een dienst om meer into weer te geven.</p>
         </div>
-        <div class="row text-center g-3">
+        <div class="row mx-auto g-3">
 
             {% for shift in shifts %}
                 <div class="col-md-6">
@@ -16,17 +16,30 @@
                         {{ shift.title }}
                     </button>
                     <div class="collapse" id="{{ shift.id }}">
-                        <div class="card card-body">
-                            <p>Locatie: {{ shift.location }}</p>
-                            <p>Coordinator: {{ shift.coordinator }}</p>
-                            <p>Starttijd: {{ shift.startTime|date('H-i') }}</p>
-                            <p>Eindtijd: {{ shift.endTime|date('H-i') }}</p>
-                            <div class="d-flex">
-                                <p>--------</p>
-                            <p> {{ shift.capacity }}</p>
+                        <div class="row bg-white">
+                            <div class="col">
+                                <p>Locatie: {{ shift.location }}</p>
+                                <p>Coordinator: {{ shift.coordinator }}</p>
+                                <p>Starttijd: {{ shift.startTime|date('H-i') }}</p>
+                                <p>Eindtijd: {{ shift.endTime|date('H-i') }}</p>
                             </div>
-                            <p><hr id="reserved"> {{ shift.reservedSpots }}</p>
-                            <p><hr id="age"> {{ shift.minAge }}</p>
+                            <div class="col">
+                                <div class="d-flex">
+                                    <p>Capaciteit:</p>
+                                    <p>------------- % </p>
+                                    <p> {{ shift.capacity }}</p>
+                                </div>
+                                <div class="d-flex">
+                                    <p>Reserveringen: </p>
+                                    <p>-------- % </p>
+                                    <p> {{ shift.reservedSpots }}</p>
+                                </div>
+                                <div class="d-flex ">
+                                    <p>Minimale leeftijd:</p>
+                                    <p>---------- % </p>
+                                    <p> {{ shift.minAge }}</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
