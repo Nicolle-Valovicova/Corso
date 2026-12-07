@@ -32,3 +32,6 @@ body {
     color: var(--background);
     width: 100%;
 }
+.capacity{
+    width: 50px;
+}
